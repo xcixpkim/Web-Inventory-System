@@ -1,51 +1,37 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 구글 검색 색인 제외 -->
-    <meta name="googlebot" content="noindex" />
-    <title>WEB 재고 관리 시스템</title>
-    <link rel="stylesheet" href="styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- 구글 검색 색인 제외 -->
+<meta name="googlebot" content="noindex">
+<title>재고 ERP</title>
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <div class="container">
-        <h1>WEB 재고 관리 시스템</h1>
-        
-        <!-- 제품 등록 -->
-        <div class="form-container">
-            <h2>제품 등록</h2>
-            <input type="text" id="productName" placeholder="제품명" required list="productNames">
-            <input type="number" id="initialQuantity" placeholder="초기 재고 수량" required>
-            <button id="addProductBtn" onclick="addProduct()">제품 등록</button>
-        </div>
-
-        <!-- 재고 업데이트 -->
-        <div class="form-container">
-            <h2>재고 업데이트</h2>
-            <input type="text" id="updateProductName" placeholder="제품명" required list="productNames">
-            <input type="number" id="updateQuantity" placeholder="변경할 수량" required>
-            <button id="updateStockBtn" onclick="updateStock()">재고 업데이트</button>
-        </div>
-
-        <!-- 재고 조회 -->
-        <div class="form-container">
-            <h2>재고 조회</h2>
-            <input type="text" id="viewProductName" placeholder="제품명" required list="productNames">
-            <button id="viewStockBtn" onclick="viewStock()">재고 조회</button>
-            <p id="stockResult"></p>
-        </div>
-
-        <h3>등록된 제품 목록</h3>
-        <ul id="productList"></ul>
-
-        <!-- 자동완성을 위한 datalist -->
-        <datalist id="productNames"></datalist>
-
-        <!-- 피드백 메시지 -->
-        <div id="feedbackMessage" class="feedback-message"></div>
-    </div>
-
-    <script src="script.js"></script>
+<header>
+  <button id="burger" class="ghost" aria-label="메뉴 열기/닫기" aria-controls="side">☰</button>
+  <strong>재고 ERP</strong>
+  <span id="today"></span>
+</header>
+<nav id="side" aria-label="주 메뉴">
+  <a href="#dash">대시보드</a>
+  <p>재고 업무</p>
+  <a href="#stock">재고 현황</a>
+  <a href="#in">입고 관리</a>
+  <a href="#out">출고 관리</a>
+  <a href="#ledger">재고 수불부</a>
+  <p>기준 정보</p>
+  <a href="#items">품목 관리</a>
+  <p>시스템</p>
+  <a href="#settings">설정</a>
+  <a href="#help">도움말</a>
+</nav>
+<div id="backdrop"></div>
+<main id="view"></main>
+<dialog id="modal"><form id="modalForm"></form></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="restoreFile" accept=".json" hidden>
+<script src="script.js"></script>
 </body>
 </html>
